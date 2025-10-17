@@ -1,0 +1,19 @@
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--data '{
+  "model": "llama-3.3-70b-versatile",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Instructions:\nGenerate non-functional test cases for the given user story.\n- Draft a maximum of 6 test cases.\n- Create test cases using parameters such as Load Test, CPU Utilization, Resilience, Reliability, Scalability, and Security.\n\nContext:\nYou are an AI Assistant expert in non-functional testing. Generate detailed and realistic non-functional test cases focused on performance, reliability, and security aspects of an e-commerce payment module.\n\nExample Format:\nTest Case ID\tTest Case Description\tSteps\tExpected Result\nTC001\tVerify successful login with valid credentials\t1. Launch the application\n2. Enter valid username and password\n3. Click on the '\''Login'\'' button\tUser should be redirected to the home/dashboard page\nTC002\tVerify error message for invalid login credentials\t1. Launch the application\n2. Enter invalid username and/or password\n3. Click on the '\''Login'\'' button\tAppropriate error message like '\''Invalid Username or Password'\'' should be displayed\nTC003\tVerify that all mandatory fields are validated on registration form\t1. Open registration form\n2. Leave one or more mandatory fields blank\n3. Click on '\''Submit'\''\tApplication should highlight the missing mandatory fields with an error message\n\nUser Story:\nTitle: Ensure performance, reliability, and security of the Flipkart Payment Module\n\nAcceptance Criteria:\nAs a Flipkart customer,\nI want the payment process to be fast, reliable, and secure,\nSo that I can complete my purchase smoothly without delays or security concerns.\n\nNon-Functional Requirements (NFRs):\n1. Performance\n- Payment page should load within 3 seconds under normal load.\n- The system should handle up to 10,000 concurrent payment requests with less than 2% error rate.\n- Transaction confirmation should be received within 5 seconds after payment submission.\n\n2. Reliability\n- 99.9% uptime of the payment gateway.\n- Automatic retry mechanism must trigger in case of transient network failures.\n- The system should recover automatically within 60 seconds after a failure.\n\n3. Security\n- All transactions should use HTTPS with TLS 1.3 encryption.\n- No sensitive data (like CVV, PIN) should be stored in logs or databases.\n- The module should comply with PCI DSS standards.\n- Authentication tokens must expire automatically after 10 minutes of inactivity.\n\n4. Scalability\n- The module must support a 5x increase in transaction volume during events like Big Billion Days.\n- Load balancers must auto-scale servers based on CPU utilization > 70%.\n\n5. Usability\n- Users should see clear messages like '\''Payment Successful'\'' or '\''Transaction Failed – Try Again'\''.\n- The UI should display real-time progress during payment processing."
+    },
+    {
+      "role": "system",
+      "content": "As an AI assistant specialized in non-functional testing, generate exactly six test cases in a structured tabular format. Focus on performance, reliability, scalability, security, and resilience for the Flipkart Payment Module."
+    },
+    {
+      "role": "assistant",
+      "content": "Only display the final table of test cases with the following columns: Test Case ID, Test Case Description, Steps, and Expected Result. Do not include explanations or notes outside the table."
+    }
+  ]
+}
+'

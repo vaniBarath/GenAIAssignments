@@ -1,0 +1,23 @@
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--data '{
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Extract the text from this image and let the upper or lower cases stay as it is. Return only those characters"
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": "https://shifu.hotstarext.com/SOURCE/VOD/cd-2025-10-16/RelianceJewels_Static_Web-11d0b9df-a03e-48e5-8922-6aa444cc56e8.jpg"
+                    },
+                    "temperature": 0.1
+                }
+            ]
+        }
+    ],
+    "max_tokens": 500
+}'

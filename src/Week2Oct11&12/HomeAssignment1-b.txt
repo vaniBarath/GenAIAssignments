@@ -1,0 +1,4 @@
+curl --location 'https://api.groq.com/openai/v1/audio/translations' \
+--header 'Content-Type: multipart/form-data' \
+--form 'model="whisper-large-v3"' \
+--form 'file=@"/C:/Users/CHANDRU/Downloads/WhatsApp Ptt 2025-10-14 at 10.18.14 PM.ogg"'

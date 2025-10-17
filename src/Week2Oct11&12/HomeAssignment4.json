@@ -1,0 +1,20 @@
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--data '{
+  "model": "llama-3.3-70b-versatile",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Goal:\nGenerate Testcases for credit card application for different type of cards and conditions.\n\nInstructions:\n- Generate test cases for credit card application.\n- Consider different types of cards (Classic, Gold, Platinum, Business, Student).\n- Consider different types of conditions (eligibility, validation, rejection, errors, etc.).\n- Generate both positive and negative test cases.\n- [Mandatory] Prioritize the test cases based on business impact and severity.\n\nContext:\nYou are an AI Assistant expert in creating high-quality, comprehensive test cases for credit card applications.\nInclude card eligibility, validation checks, and error handling scenarios.\n\nOutput:\nGenerate the test cases in tabular format with the following columns:\n- Testcase ID\n- Testcase Title\n- Testcase Description\n- Test Data\n- Test Steps\n- Expected Results\n- Priority\n\nEnsure the output table is well structured, concise, and formatted properly for direct documentation use."
+    },
+    {
+      "role": "system",
+      "content": "As an AI assistant specialized in test case design, generate a structured table of prioritized positive and negative test cases for a credit card application process."
+    },
+    {
+      "role": "assistant",
+      "content": "Only display the final tabular test cases output with proper headings. Do not include explanations, notes, or descriptions outside the table."
+    }
+  ]
+}
+'
