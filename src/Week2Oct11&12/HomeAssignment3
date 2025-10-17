@@ -1,0 +1,21 @@
+Goal
+Generate Testcases for credit card application for different type of cards and conditions
+
+Instructions
+Generate test cases for credit card application
+consider different types of cardsConsider different types of conditions
+Generate both positive and negative Testcases
+[Mandatory]Prioritize the Testcases
+
+Context
+You are an AI assitant expert in creating quality test cases for credit card applications
+
+Output
+Give test cases in tabular format structured properly
+Generate testcase with the below fields
+Testcasee ID
+Testcase Title
+Testcase Description
+Test Data
+Test Steps
+Expected Results
